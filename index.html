@@ -193,7 +193,7 @@
 
   /* ---------- NAV ---------- */
   header.nav{position:sticky;top:0;z-index:60;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-  header.nav.scrolled{background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom-color:var(--line)}
+  header.nav.scrolled{background:var(--bg);border-bottom-color:var(--line)}
   .nav-inner{display:flex;align-items:center;justify-content:center;height:72px}
   .brand{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.28rem;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
 
@@ -216,18 +216,23 @@
   .sec-head h2{margin-top:clamp(30px,4.6vw,52px);font-size:clamp(2rem,4.4vw,3.1rem);letter-spacing:-.005em;line-height:1.02;text-wrap:balance}
 
   /* ---------- POHYBLIVÝ PÁS (výsledky, recenzie) ---------- */
-  .mq{position:relative;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;padding:6px 0;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
-    mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-  .mq-track{display:flex;gap:20px;width:max-content;animation:mqScroll var(--t) linear infinite}
-  .mq:hover .mq-track{animation-play-state:paused}
-  .mq-res{--n:3;--t:50s;--tm:40s}
-  .mq-tst{--n:3;--t:70s;--tm:56s}
+  .mq{position:relative;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;padding:6px 0}
+  .mq::before,.mq::after{content:"";position:absolute;top:0;bottom:0;width:9%;z-index:2;pointer-events:none}
+  .mq::before{left:0;background:linear-gradient(90deg,#FFFFFF,rgba(255,255,255,0))}
+  .mq::after{right:0;background:linear-gradient(270deg,#FFFFFF,rgba(255,255,255,0))}
+  .mq-track{display:flex;gap:20px;width:max-content;animation:mqScroll var(--t) linear infinite;will-change:transform}
+  .mq:hover .mq-track,.mq.mq-off .mq-track{animation-play-state:paused}
+  .mq-res{--n:2;--t:50s;--tm:40s}
+  .mq-tst{--n:2;--t:70s;--tm:56s}
+  .mq-track .mq-x{display:none}
+  @media (min-width:1700px){.mq-res{--n:3}.mq-res .mq-x{display:flex}}
+  @media (min-width:2400px){.mq-tst{--n:3}.mq-tst .mq-x{display:flex}}
   @keyframes mqScroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-100%/var(--n) - 20px/var(--n)),0,0)}}
   @media (max-width:640px){.mq-track{animation-duration:var(--tm)}}
   @media (prefers-reduced-motion:reduce){
     .mq-track{animation:none;padding:0 26px}
-    .mq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+    .mq{overflow-x:auto}
+    .mq::before,.mq::after{display:none}
     .mq [aria-hidden="true"]{display:none}
   }
 
@@ -502,31 +507,31 @@
           <div class="res-cap">na budovanie fyzického základu a&nbsp;sebavedomia</div>
           <p><span class="s">Neveril si v&nbsp;osobných súbojoch.</span> <span class="s">Dnes je z&nbsp;neho sebavedomý brankár, ktorý sa súbojov nebojí a&nbsp;podrží celý tím.</span></p>
         </article>
-        <article class="res" aria-hidden="true">
+        <article class="res mq-x" aria-hidden="true">
           <span class="res-tag">Futbal · 14 rokov</span>
           <div class="res-num">1,98 <span class="ar">→</span> 1,82 <span class="u">s</span></div>
           <div class="res-cap">šprint na 10 metrov (fotobunky)</div>
           <p><span class="s">Od úvodnej diagnostiky sme cielene budovali prvé kroky a&nbsp;výbušnosť.</span></p>
         </article>
-        <article class="res" aria-hidden="true">
+        <article class="res mq-x" aria-hidden="true">
           <span class="res-tag">Hokej · 10 rokov</span>
           <div class="res-num">3,37 <span class="ar">→</span> 2,91 <span class="u">s</span></div>
           <div class="res-cap">zmena smeru, test 505 (fotobunky)</div>
           <p><span class="s">Šprint 5&nbsp;m, otočka o&nbsp;180° a&nbsp;šprint 5&nbsp;m späť.</span> <span class="s">O&nbsp;dva mesiace to zvládol o&nbsp;0,46&nbsp;s rýchlejšie.</span></p>
         </article>
-        <article class="res" aria-hidden="true">
+        <article class="res mq-x" aria-hidden="true">
           <span class="res-tag">Futbal · 14 rokov</span>
           <div class="res-num">23,8 <span class="ar">→</span> 26,4 <span class="u">km/h</span></div>
           <div class="res-cap">maximálna rýchlosť na šprinte</div>
           <p><span class="s">V&nbsp;plnom šprinte zrýchlil o&nbsp;2,6&nbsp;km/h za 3&nbsp;mesiace trénovania so&nbsp;mnou.</span> <span class="s">Dosahovanie maximálnej rýchlosti v&nbsp;šprinte je vo futbale jedna z&nbsp;najpodstatnejších vecí.</span></p>
         </article>
-        <article class="res" aria-hidden="true">
+        <article class="res mq-x" aria-hidden="true">
           <span class="res-tag">Hokej · starší z&nbsp;bratov, 13 rokov</span>
           <div class="res-num">2,85 <span class="ar">→</span> 2,75 <span class="u">s</span></div>
           <div class="res-cap">zmena smeru, test 505 (fotobunky)</div>
           <p><span class="s">Pracovali sme aj na brzdení a&nbsp;zmenách&nbsp;smeru, ktoré na ľade rozhodujú zápasy.</span> <span class="s">Pravidelná práca počas 4&nbsp;mesiacov priniesla výsledky.</span></p>
         </article>
-        <article class="res" aria-hidden="true">
+        <article class="res mq-x" aria-hidden="true">
           <span class="res-tag">Futbal, brankár · 12 rokov</span>
           <div class="res-num">3 <span class="u">mesiace</span></div>
           <div class="res-cap">na budovanie fyzického základu a&nbsp;sebavedomia</div>
@@ -586,22 +591,22 @@
         </div>
         <div class="win-grid yt">
           <a class="vt" href="https://www.youtube.com/watch?v=w87ILMm_S5w" target="_blank" rel="noopener" data-yt="w87ILMm_S5w" data-title="Otestoval som 21 mladých športovcov z Trenčína. Všetci mali 2 rovnaké nedostatky.">
-            <span class="vt-thumb"><img src="https://i.ytimg.com/vi/w87ILMm_S5w/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+            <span class="vt-thumb"><img src="https://i.ytimg.com/vi/w87ILMm_S5w/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"></span>
             <span class="vt-title">Otestoval som 21 mladých športovcov z&nbsp;Trenčína. Všetci mali 2 rovnaké nedostatky.</span>
             <span class="vt-dur">7:29</span>
           </a>
           <a class="vt" href="https://www.youtube.com/watch?v=Jq_Xfn1BMC4" target="_blank" rel="noopener" data-yt="Jq_Xfn1BMC4" data-title="Takto trénuj rýchlosť ako futbalista (CELÝ TRÉNING)">
-            <span class="vt-thumb"><img src="https://i.ytimg.com/vi/Jq_Xfn1BMC4/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+            <span class="vt-thumb"><img src="https://i.ytimg.com/vi/Jq_Xfn1BMC4/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"></span>
             <span class="vt-title">Takto trénuj rýchlosť ako futbalista (CELÝ TRÉNING)</span>
             <span class="vt-dur">10:06</span>
           </a>
           <a class="vt" href="https://www.youtube.com/watch?v=PktK_1Ol8Qs" target="_blank" rel="noopener" data-yt="PktK_1Ol8Qs" data-title="Poškodí silový tréning dieťaťu platničky?">
-            <span class="vt-thumb"><img src="https://i.ytimg.com/vi/PktK_1Ol8Qs/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+            <span class="vt-thumb"><img src="https://i.ytimg.com/vi/PktK_1Ol8Qs/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"></span>
             <span class="vt-title">Poškodí silový tréning dieťaťu platničky?</span>
             <span class="vt-dur">8:34</span>
           </a>
           <a class="vt" href="https://www.youtube.com/watch?v=ssdZTquG34c" target="_blank" rel="noopener" data-yt="ssdZTquG34c" data-title="Ako som pomohol mladým hokejistom zrýchliť na ľade. (CELÁ METÓDA)">
-            <span class="vt-thumb"><img src="https://i.ytimg.com/vi/ssdZTquG34c/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+            <span class="vt-thumb"><img src="https://i.ytimg.com/vi/ssdZTquG34c/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"></span>
             <span class="vt-title">Ako som pomohol mladým hokejistom zrýchliť na ľade. (CELÁ METÓDA)</span>
             <span class="vt-dur">10:48</span>
           </a>
@@ -614,12 +619,12 @@
           <a href="https://www.instagram.com/ts.sevcik" target="_blank" rel="noopener">@ts.sevcik</a>
         </div>
         <div class="win-grid ig">
-          <a class="rt" href="https://www.instagram.com/reel/Dg8JE06x8Cn/" target="_blank" rel="noopener"><img src="/media/reel-01.jpg" alt="Takto vyzerá tréning sily u mladých športovcov" loading="lazy"></a>
-          <a class="rt" href="https://www.instagram.com/reel/Dgx3KyOx7C2/" target="_blank" rel="noopener"><img src="/media/reel-02.jpg" alt="Ako zvýšiť účinok tréningu" loading="lazy"></a>
-          <a class="rt" href="https://www.instagram.com/reel/DgnelyJMweY/" target="_blank" rel="noopener"><img src="/media/reel-03.jpg" alt="Úvod do novej tréningovej metódy" loading="lazy"></a>
-          <a class="rt" href="https://www.instagram.com/reel/Dgf26rOPktU/" target="_blank" rel="noopener"><img src="/media/reel-04.jpg" alt="Jednoduché, ale overené cvičenia" loading="lazy"></a>
-          <a class="rt" href="https://www.instagram.com/reel/DgVfkLTxuLO/" target="_blank" rel="noopener"><img src="/media/reel-05.jpg" alt="Trénuj silu cielene" loading="lazy"></a>
-          <a class="rt" href="https://www.instagram.com/reel/DgLVfWLxQDY/" target="_blank" rel="noopener"><img src="/media/reel-06.jpg" alt="Následky rastového špurtu" loading="lazy"></a>
+          <a class="rt" href="https://www.instagram.com/reel/Dg8JE06x8Cn/" target="_blank" rel="noopener"><img src="/media/reel-01.jpg" alt="Takto vyzerá tréning sily u mladých športovcov" loading="lazy" decoding="async"></a>
+          <a class="rt" href="https://www.instagram.com/reel/Dgx3KyOx7C2/" target="_blank" rel="noopener"><img src="/media/reel-02.jpg" alt="Ako zvýšiť účinok tréningu" loading="lazy" decoding="async"></a>
+          <a class="rt" href="https://www.instagram.com/reel/DgnelyJMweY/" target="_blank" rel="noopener"><img src="/media/reel-03.jpg" alt="Úvod do novej tréningovej metódy" loading="lazy" decoding="async"></a>
+          <a class="rt" href="https://www.instagram.com/reel/Dgf26rOPktU/" target="_blank" rel="noopener"><img src="/media/reel-04.jpg" alt="Jednoduché, ale overené cvičenia" loading="lazy" decoding="async"></a>
+          <a class="rt" href="https://www.instagram.com/reel/DgVfkLTxuLO/" target="_blank" rel="noopener"><img src="/media/reel-05.jpg" alt="Trénuj silu cielene" loading="lazy" decoding="async"></a>
+          <a class="rt" href="https://www.instagram.com/reel/DgLVfWLxQDY/" target="_blank" rel="noopener"><img src="/media/reel-06.jpg" alt="Následky rastového špurtu" loading="lazy" decoding="async"></a>
         </div>
       </div>
     </div>
@@ -734,37 +739,37 @@
           <p>Tomáš je profesionálny tréner, ktorý mi pomohol zlepšiť kondíciu, silu a&nbsp;úplne sa zbaviť bolesti kolien. Veľká vďaka za podporu a&nbsp;prístup.</p>
           <div class="who"><div class="nm">Jakub, 15 rokov</div><div class="sp">Šport - Hokej</div></div>
         </article>
-        <article class="tst" aria-hidden="true">
+        <article class="tst mq-x" aria-hidden="true">
           <div class="rule"></div>
           <p>Chodíme cvičiť s&nbsp;9-ročným synom po opakovanej zlomenine nohy. Syn sa na tréningy teší, prístup je skvelý&nbsp;- získal si ho od prvej hodiny. Každým tréningom vidno zlepšenie. Určite odporúčame.</p>
           <div class="who"><div class="nm">Rodič, syn 9 rokov</div><div class="sp">Návrat po zranení</div></div>
         </article>
-        <article class="tst" aria-hidden="true">
+        <article class="tst mq-x" aria-hidden="true">
           <div class="rule"></div>
           <p>Pán Ševčík je úžasný kondičný tréner so skvelým prístupom k&nbsp;deťom. Oceňujem najmä jeho kamarátsku, ale profesionálnu komunikáciu, schopnosť udržať pozornosť počas celého tréningu a&nbsp;pozitívny vplyv na synovo sebavedomie. Spolu prekonávajú jeho limity a&nbsp;je fascinujúce sledovať, ako syn športovo aj mentálne rastie. Pomôže, povzbudí, namotivuje, pochváli. Syn chodí domov nadšený a&nbsp;motivovaný a&nbsp;páči sa mu, čo všetko už dokáže. Odporúčam&nbsp;na&nbsp;110&nbsp;%!</p>
           <div class="who"><div class="nm">Rodič, syn 12 rokov</div><div class="sp">Šport - Futbal</div></div>
         </article>
-        <article class="tst" aria-hidden="true">
+        <article class="tst mq-x" aria-hidden="true">
           <div class="rule"></div>
           <p>Tréningy ma bavia. Robíme veľa hier a&nbsp;cvičení, ktoré mi pomáhajú vo futbale. Teraz vládzem viac behať a&nbsp;som rýchlejší a&nbsp;silnejší.</p>
           <div class="who"><div class="nm">Tomáš, 10 rokov</div><div class="sp">Šport - Futbal</div></div>
         </article>
-        <article class="tst" aria-hidden="true">
+        <article class="tst mq-x" aria-hidden="true">
           <div class="rule"></div>
           <p>Prišli sme s&nbsp;cieľom zlepšiť silu, kondíciu a&nbsp;celkovú pohybovú prípravu, hlavne kvôli hokeju. Tomáš sa od iných trénerov líši individuálnym prístupom a&nbsp;motiváciou. Syn chodí na tréningy rád, baví ho to a&nbsp;vždy sa na ne teší. Tréningy by som odporučila všetkým rodičom, ktorí chcú, aby sa ich deti pohybovo rozvíjali a&nbsp;zároveň ich tréning bavil.</p>
           <div class="who"><div class="nm">Rodič, syn 9 rokov</div><div class="sp">Šport - Hokej</div></div>
         </article>
-        <article class="tst" aria-hidden="true">
+        <article class="tst mq-x" aria-hidden="true">
           <div class="rule"></div>
           <p>Tréningy s&nbsp;Tomášom ma veľmi bavia. Motivuje ma jeho dobrá nálada a&nbsp;ľudský prístup. Pomohol mi dostať sa do formy a&nbsp;aj s&nbsp;bolesťou bedier.</p>
           <div class="who"><div class="nm">Romana, 14 rokov</div><div class="sp">Šport - Parkurové jazdectvo</div></div>
         </article>
-        <article class="tst" aria-hidden="true">
+        <article class="tst mq-x" aria-hidden="true">
           <div class="rule"></div>
           <p>Tomáša Ševčíka ako osobného trénera v&nbsp;Trenčíne môžeme odporúčať! Synovia&nbsp;- hokejisti (11 a&nbsp;13 rokov)&nbsp;- k&nbsp;nemu chodia na tréningy a&nbsp;sme maximálne spokojní. Má skvelý, profesionálny prístup k&nbsp;deťom a&nbsp;tréningy výborne prispôsobuje ich veku a&nbsp;potrebám na ľade. Chlapcov tréningy bavia a&nbsp;my vidíme progres. Ďakujeme a&nbsp;určite budeme pokračovať.</p>
           <div class="who"><div class="nm">Rodič, synovia 11 a&nbsp;13 rokov</div><div class="sp">Šport - Hokej</div></div>
         </article>
-        <article class="tst" aria-hidden="true">
+        <article class="tst mq-x" aria-hidden="true">
           <div class="rule"></div>
           <p>Tomáš je profesionálny tréner, ktorý mi pomohol zlepšiť kondíciu, silu a&nbsp;úplne sa zbaviť bolesti kolien. Veľká vďaka za podporu a&nbsp;prístup.</p>
           <div class="who"><div class="nm">Jakub, 15 rokov</div><div class="sp">Šport - Hokej</div></div>
@@ -893,6 +898,14 @@
   const nav = document.getElementById('nav');
   const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
   onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* pásy s výsledkami a recenziami sa hýbu len vtedy, keď sú na obrazovke */
+  if ('IntersectionObserver' in window){
+    const mio = new IntersectionObserver((entries) => {
+      entries.forEach(e => e.target.classList.toggle('mq-off', !e.isIntersecting));
+    }, {rootMargin:'120px 0px'});
+    document.querySelectorAll('.mq').forEach(el => mio.observe(el));
+  }
 
   const rvs = document.querySelectorAll('.rv');
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
